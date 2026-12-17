@@ -60,6 +60,17 @@ const EventDetailsPage = () => {
   useEffect(() => {
     getEventById(id as string);
   }, [id]);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
   if (loading)
     return (
         <SkeletonDetail />
@@ -118,11 +129,11 @@ function PopupWrapper({
   setOpen: (open: boolean) => void;
 }) {
   return (
-    <div className="fixed inset-0 bg-black/80 z-40 flex items-start justify-center p-2 sm:p-4 overflow-y-auto">
-      <div className="relative w-full max-w-4xl mt-4 sm:mt-8 mb-4 sm:mb-8">
+    <div className="fixed inset-0 z-40 w-screen min-h-screen h-screen overflow-y-auto bg-black/80">
+      <div className="relative w-screen min-h-screen bg-white pt-14 sm:pt-16">
         <button
           onClick={() => setOpen(false)}
-          className="p-2 rounded-full bg-white/90 hover:bg-white absolute right-3 top-3 cursor-pointer transition-all z-50 shadow-md hover:shadow-lg"
+          className="p-2 rounded-full bg-white/90 hover:bg-gray-100 fixed right-4 top-4 cursor-pointer transition-all z-50 shadow-md hover:shadow-lg"
           aria-label="Close booking popup"
         >
           <X size={18} />

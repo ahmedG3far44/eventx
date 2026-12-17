@@ -231,7 +231,7 @@ const ShowEventDetails = ({
           </Card>
         </div>
 
-        <div className="space-y-4 sm:space-y-6">
+        <div className="space-y-4 sm:space-y-6 lg:sticky lg:top-20 lg:self-start">
           <Card>
             <CardHeader>
               <CardTitle>Quick Stats</CardTitle>

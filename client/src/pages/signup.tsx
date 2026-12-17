@@ -11,7 +11,7 @@ import {
   Upload,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthProvider";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
 interface Address {
   area: string;
@@ -100,7 +100,8 @@ const areasByState: Record<string, string[]> = {
 };
 
 export default function SignupPage() {
-  const { register, loading, isAuthenticated, isAdmin, error } = useAuth();
+  const { register, login, loading, isAuthenticated, isAdmin, error } = useAuth();
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState<SignupData>({
     name: "",
@@ -208,6 +209,19 @@ export default function SignupPage() {
       }
     } catch {
       // ignore
+    }
+  };
+
+  const handleQuickLogin = async (role: "user" | "admin") => {
+    const credentials = {
+      user: { email: "demo@eventx.com", password: "demo123" },
+      admin: { email: "admin@eventx.com", password: "admin123" },
+    } as const;
+
+    const { email, password } = credentials[role];
+    const result = await login(email, password);
+    if (result) {
+      navigate(result.redirect);
     }
   };
 
@@ -540,6 +554,28 @@ export default function SignupPage() {
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
+
+          <div className="space-y-2">
+            <p className="text-xs text-center text-gray-500">Quick demo login</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => handleQuickLogin("user")}
+                disabled={loading}
+                className="w-full border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed text-gray-700 font-medium py-2 px-4 rounded-md transition-colors duration-200 text-sm"
+              >
+                Login as User
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickLogin("admin")}
+                disabled={loading}
+                className="w-full border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed text-gray-700 font-medium py-2 px-4 rounded-md transition-colors duration-200 text-sm"
+              >
+                Login as Admin
+              </button>
+            </div>
+          </div>
         </div>
 
         <div className="mt-4 text-center">

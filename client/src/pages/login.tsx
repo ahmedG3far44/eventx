@@ -80,6 +80,22 @@ const LoginPage: React.FC = () => {
       navigate(`${result.redirect}`);
     }
   };
+
+  const handleQuickLogin = async (role: "user" | "admin") => {
+    const credentials = {
+      user: { email: "demo@eventx.com", password: "demo123" },
+      admin: { email: "admin@eventx.com", password: "admin123" },
+    } as const;
+
+    const { email, password } = credentials[role];
+    setFormData({ email, password });
+    setErrors({});
+    const result = await login(email, password);
+    if (result) {
+      navigate(`${result.redirect}`);
+    }
+  };
+
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
@@ -155,24 +171,6 @@ const LoginPage: React.FC = () => {
             )}
           </div>
 
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <input
-                id="remember"
-                type="checkbox"
-                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-              />
-              <Label htmlFor="remember" className="text-sm">
-                Remember me
-              </Label>
-            </div>
-            <button
-              type="button"
-              className="text-sm text-blue-600 hover:text-blue-500"
-            >
-              Forgot password?
-            </button>
-          </div>
         </CardContent>
 
         <CardFooter className="flex flex-col space-y-4">
@@ -184,6 +182,28 @@ const LoginPage: React.FC = () => {
           >
             {loading ? "Logging in..." : "Login"}
           </Button>
+
+          <div className="w-full space-y-2">
+            <p className="text-xs text-center text-gray-500">Quick demo login</p>
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={loading}
+                onClick={() => handleQuickLogin("user")}
+              >
+                Login as User
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={loading}
+                onClick={() => handleQuickLogin("admin")}
+              >
+                Login as Admin
+              </Button>
+            </div>
+          </div>
 
           <div className="text-center text-sm text-gray-600">
             Don't have an account?{" "}

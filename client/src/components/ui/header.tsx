@@ -19,7 +19,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
 
           <div className="flex-shrink-0">
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+            <h1 className="text-base sm:text-lg lg:text-xl font-semibold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
               Event<span className="text-green-600">X</span> Studios
             </h1>
           </div>
@@ -27,13 +27,13 @@ const Header = () => {
             {!isAuthenticated ? (
               <>
                 <Link
-                  className="text-gray-700 hover:text-green-600 font-medium transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-green-600 after:transition-all after:duration-300 hover:after:w-full"
+                  className="text-xs font-normal text-gray-700 hover:text-green-600 transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-green-600 after:transition-all after:duration-300 hover:after:w-full"
                   to="/login"
                 >
                   Login
                 </Link>
                 <Link
-                  className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                  className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg text-xs font-normal transition-all duration-300 shadow-md hover:shadow-lg"
                   to="/signup"
                 >
                   Sign Up
@@ -43,7 +43,7 @@ const Header = () => {
               <div className="flex items-center space-x-6">
                 {isAdmin ? (
                   <Link
-                    className="text-gray-700 hover:text-green-600 font-medium transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-green-600 after:transition-all after:duration-300 flex items-center gap-2 hover:after:w-full"
+                    className="text-xs font-normal text-gray-700 hover:text-green-600 transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-green-600 after:transition-all after:duration-300 flex items-center gap-2 hover:after:w-full"
                     to="/dashboard/insights"
                   >
                     <LayoutDashboard /> <span>Dashboard</span>
@@ -51,13 +51,13 @@ const Header = () => {
                 ) : (
                   <div className="flex items-center mx-10 gap-4">
                     <Link
-                      className="text-gray-700 hover:text-green-600 font-medium transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 flex items-center gap-2 after:bg-green-600 after:transition-all after:duration-300 hover:after:w-full"
+                      className="text-xs font-normal text-gray-700 hover:text-green-600 transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 flex items-center gap-2 after:bg-green-600 after:transition-all after:duration-300 hover:after:w-full"
                       to="/"
                     >
                       <CalendarFold size={15} /> <span>Events</span>
                     </Link>
                     <Link
-                      className="text-gray-700 hover:text-green-600 font-medium transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-green-600 after:transition-all  flex items-center gap-2 after:duration-300 hover:after:w-full"
+                      className="text-xs font-normal text-gray-700 hover:text-green-600 transition-colors duration-300 relative after:absolute after:w-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-green-600 after:transition-all flex items-center gap-2 after:duration-300 hover:after:w-full"
                       to="/tickets"
                     >
                       <Tickets size={15} />
@@ -65,10 +65,10 @@ const Header = () => {
                     </Link>
                   </div>
                 )}
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-4 [&_h2]:text-xs [&_h2]:font-normal">
                   <User user={user as UserType} />
                   <Button
-                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer flex items-center gap-2"
+                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-xs font-normal transition-all duration-300 cursor-pointer flex items-center gap-2"
                     onClick={logout}
                   >
                     <LucideLogOut size={15}/> <span>Logout</span>
@@ -107,14 +107,14 @@ const Header = () => {
               {!isAuthenticated ? (
                 <>
                   <Link
-                    className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg font-medium transition-all duration-300"
+                    className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg text-xs font-normal transition-all duration-300"
                     to="/login"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Login
                   </Link>
                   <Link
-                    className="block px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-all duration-300 text-center"
+                    className="block px-3 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-normal transition-all duration-300 text-center"
                     to="/signup"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -125,7 +125,7 @@ const Header = () => {
                 <div className="space-y-1">
                   {isAdmin ? (
                     <Link
-                      className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg font-medium transition-all duration-300"
+                      className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg text-xs font-normal transition-all duration-300"
                       to="/dashboard/insights"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
@@ -134,14 +134,14 @@ const Header = () => {
                   ) : (
                     <>
                       <Link
-                        className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg font-medium transition-all duration-300"
+                        className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg text-xs font-normal transition-all duration-300"
                         to="/events"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         Events
                       </Link>
                       <Link
-                        className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg font-medium transition-all duration-300"
+                        className="block px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg text-xs font-normal transition-all duration-300"
                         to="/tickets"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
@@ -150,11 +150,11 @@ const Header = () => {
                     </>
                   )}
                   <div className="border-t border-gray-200 pt-2 mt-2">
-                    <div className="px-3 py-2">
+                    <div className="px-3 py-2 [&_h2]:text-xs [&_h2]:font-normal">
                       <User user={user as UserType} />
                     </div>
                     <Button
-                      className="w-full mt-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium transition-all duration-300"
+                      className="w-full mt-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-xs font-normal transition-all duration-300"
                       onClick={() => {
                         logout();
                         setIsMobileMenuOpen(false);

@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useEvents } from "@/contexts/EventsProvider";
 import EventSearchFilter from "@/components/ui/EventSearchFilter";
 import Header from "@/components/ui/header";
-import DemoCredentialsPopup from "@/components/ui/DemoCredentialsPopup";
 import { Button } from "@/components/ui/button";
 import { env } from "configs/env";
 import {
@@ -105,7 +104,6 @@ const EventsPage = () => {
       <Header />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8 space-y-8">
         <EventSearchFilter />
-        <DemoCredentialsPopup />
       </main>
     </>
   );
