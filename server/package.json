@@ -18,7 +18,7 @@
   "author": "ahmedG3far44",
   "license": "ISC",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
